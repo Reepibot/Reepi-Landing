@@ -73,7 +73,7 @@
     .nav-links { display: none; gap: 1.6rem; }
     .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
     .nav-links a:hover { color: var(--sea-d); }
-    .nav-right { display: flex; align-items: center; gap: 0.7rem; }
+    .nav-right { display: flex; align-items: center; gap: 0.5rem; }
     .nav-cta { padding: 0.65em 1.2em; font-size: 0.9rem; }
     .nav-toggle { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
     .nav-toggle-icon { width: 18px; height: 14px; position: relative; display: block; }
@@ -87,7 +87,7 @@
     .nav-menu a { padding: 0.7rem 0.9rem; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 500; }
     .nav-menu a:hover { background: var(--bg2); }
     @media (min-width: 900px) { .nav-links { display: flex; } .nav-toggle { display: none; } }
-    @media (max-width: 899px) { .nav-cta { display: none; } }
+    @media (max-width: 640px) { .nav-lbl { display: none; } .nav-cta { width: 42px; height: 42px; padding: 0; justify-content: center; } .nav-cta svg { width: 20px; height: 20px; } .nav-toggle { width: 42px; height: 42px; } }
 
     /* Portada */
     #hero { padding: 56px 0 96px; position: relative; background:
@@ -203,6 +203,19 @@
     .coment p { font-family: var(--serif); font-size: 1.05rem; }
     .coment cite { display: block; margin-top: 0.7rem; font-size: 0.85rem; color: var(--ink-soft); font-style: normal; }
     .coment-vacio { grid-column: 1 / -1; text-align: center; color: var(--ink-soft); font-style: italic; }
+    .coment-form { max-width: 560px; margin: 2rem auto 0; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; box-shadow: var(--shadow); position: relative; }
+    .coment-form h3 { margin-bottom: 0.6rem; }
+    .coment-form label { display: block; font-weight: 600; font-size: 0.92rem; margin: 0.9rem 0 0.3rem; }
+    .coment-form label span { font-weight: 400; color: var(--ink-soft); }
+    .coment-form input[type=text], .coment-form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 0.7em 0.9em; }
+    .coment-form textarea { resize: vertical; min-height: 110px; }
+    .coment-form input[type=text]:focus, .coment-form textarea:focus { outline: none; border-color: var(--sea); box-shadow: 0 0 0 3px rgba(30,138,140,0.18); }
+    .coment-form .contador { text-align: right; font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.2rem; }
+    .coment-form label.check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); margin: 0.8rem 0 1.1rem; }
+    .coment-form label.check input { margin-top: 0.25rem; flex: none; width: 18px; height: 18px; accent-color: #1E8A8C; }
+    .coment-estado { font-size: 0.92rem; margin-top: 0.9rem; min-height: 1.4em; color: var(--sea-d); }
+    .coment-estado.error { color: #B3402A; }
+    .btn-sea { background: #1E8A8C; color: #fff; }
     .coment-aviso { font-size: 0.82rem; color: var(--ink-soft); max-width: 560px; margin: 1.2rem auto 0; text-align: center; }
 
     /* Cierre */
@@ -263,7 +276,8 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-right">
-      <a href="https://t.me/Reepibot" class="btn btn-tg nav-cta"><svg><use href="#i-tg"/></svg>Hablar con Reepi</a>
+      <a href="https://t.me/Reepibot" class="btn btn-tg nav-cta" aria-label="Hablar con Reepi por Telegram"><svg><use href="#i-tg"/></svg><span class="nav-lbl">Telegram</span></a>
+      <button type="button" class="btn btn-wa nav-cta" aria-label="Hablar con Reepi por WhatsApp" onclick="abrirModalWA()"><svg><use href="#i-wa"/></svg><span class="nav-lbl">WhatsApp</span></button>
       <button type="button" class="nav-toggle" id="navToggle" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú" onclick="toggleNavMenu()">
         <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
       </button>
@@ -509,9 +523,18 @@
       <h2>Comentarios de las familias</h2>
       <p class="lead">Cuéntanos qué te ha parecido Reepi. Revisamos todos los comentarios antes de publicarlos.</p>
       <div class="coment-lista" id="comentLista" style="text-align:left;"><p class="coment-vacio">Todavía no hay comentarios publicados.</p></div>
-      <div class="btn-group" style="margin-top:1.8rem;">
-        <a href="#" id="comentBoton" class="btn btn-ghost" target="_blank" rel="noopener">✍️ Escribir un comentario</a>
-      </div>
+      <form class="coment-form" id="comentForm" novalidate>
+        <h3>Deja tu comentario</h3>
+        <label for="cNombre">Tu nombre de pila <span>(opcional)</span></label>
+        <input type="text" id="cNombre" name="nombre" maxlength="40" autocomplete="given-name" />
+        <label for="cTexto">Tu comentario</label>
+        <textarea id="cTexto" name="comentario" rows="4" maxlength="600" required></textarea>
+        <div class="contador"><span id="cCuenta">0</span> / 600</div>
+        <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;" />
+        <label class="check"><input type="checkbox" id="cAcepto" required /> <span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que se trate mi comentario para moderarlo y, si procede, publicarlo.</span></label>
+        <button type="submit" class="btn btn-sea">✍️ Enviar comentario</button>
+        <p class="coment-estado" id="comentMsg" role="status" aria-live="polite"></p>
+      </form>
       <p class="coment-aviso">Escribe solo tu nombre de pila y no incluyas datos personales ni de menores. Nos reservamos el derecho de no publicar comentarios ofensivos o que no tengan relación con Reepi.</p>
     </div>
   </section>
@@ -629,13 +652,40 @@
   });
 
   // Comentarios moderados
-  // 1) Pega aquí el enlace del Google Form (vacío = se usa el correo)
-  const COMENTARIOS_FORM_URL = '';
-  // 2) Pega aquí el enlace CSV publicado de la pestaña "Publicados" de la hoja
+  // A) Envío directo desde la web: pega aquí los datos de tu Google Form (ver instrucciones).
+  //    Vacío = al enviar se abre el correo del usuario con el comentario ya escrito.
+  const COMENT_FORM_ACTION  = '';   // https://docs.google.com/forms/d/e/XXXX/formResponse
+  const COMENT_ENTRY_NOMBRE = '';   // entry.1111111111
+  const COMENT_ENTRY_TEXTO  = '';   // entry.2222222222
+  // B) Lista pública: enlace CSV publicado de la pestaña "Publicados" (vacío = sin lista)
   const COMENTARIOS_CSV_URL = '';
   (function () {
-    const boton = document.getElementById('comentBoton');
-    boton.href = COMENTARIOS_FORM_URL || 'mailto:iareepibot@gmail.com?subject=Comentario%20para%20la%20web%20de%20Reepi';
+    const f = document.getElementById('comentForm');
+    const msg = document.getElementById('comentMsg');
+    const texto = document.getElementById('cTexto');
+    texto.addEventListener('input', () => { document.getElementById('cCuenta').textContent = texto.value.length; });
+    function estado(t, error) { msg.textContent = t; msg.className = 'coment-estado' + (error ? ' error' : ''); }
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (f.elements['web'].value) return; // anti-spam
+      const nombre = f.elements['nombre'].value.trim().slice(0, 40);
+      const coment = texto.value.trim().slice(0, 600);
+      if (!coment) { estado('Escribe tu comentario antes de enviarlo.', true); texto.focus(); return; }
+      if (!document.getElementById('cAcepto').checked) { estado('Marca la casilla de la política de privacidad para enviarlo.', true); return; }
+      if (COMENT_FORM_ACTION && COMENT_ENTRY_TEXTO) {
+        const fd = new FormData();
+        fd.append(COMENT_ENTRY_TEXTO, coment);
+        if (COMENT_ENTRY_NOMBRE) fd.append(COMENT_ENTRY_NOMBRE, nombre);
+        estado('Enviando…');
+        fetch(COMENT_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: fd })
+          .then(() => { f.reset(); document.getElementById('cCuenta').textContent = '0'; estado('¡Gracias! Lo revisaremos antes de publicarlo.'); })
+          .catch(() => estado('No se ha podido enviar. Inténtalo de nuevo o escríbenos a iareepibot@gmail.com.', true));
+      } else {
+        const cuerpo = coment + (nombre ? '\n\n— ' + nombre : '');
+        window.location.href = 'mailto:iareepibot@gmail.com?subject=' + encodeURIComponent('Comentario para la web de Reepi') + '&body=' + encodeURIComponent(cuerpo);
+        estado('Se abrirá tu aplicación de correo para enviarlo. ¡Gracias!');
+      }
+    });
     if (!COMENTARIOS_CSV_URL) return;
     function parseCSV(t) {
       const filas = []; let fila = [], campo = '', q = false;

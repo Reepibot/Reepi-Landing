@@ -4,29 +4,57 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Política de privacidad — Reepi</title>
-<meta name="robots" content="index,follow" />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#FBF8F2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-:root{--parchment:#f5edd6;--ink:#2c1f0e;--gold:#b8872a;--rust:#8b3a2a;--teal:#3a6b6e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--parchment);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.7}
-main{max-width:720px;margin:0 auto;padding:2rem 20px 3rem}
-h1{font-family:'Cinzel',serif;font-size:1.7rem;color:var(--rust);margin:.5rem 0 .3rem}
-h2{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--teal);margin:1.8rem 0 .4rem}
-a{color:var(--teal)}
-ul{padding-left:1.2rem}
-.volver{display:inline-block;margin-bottom:1rem;font-size:.95rem}
-.fecha{font-size:.85rem;opacity:.7}
-footer{text-align:center;font-size:.8rem;opacity:.7;padding:1.5rem 20px}
+:root{--bg:#FBF8F2;--bg2:#F3EEE3;--surface:#FFFFFF;--ink:#16253A;--ink-soft:#52616F;--line:rgba(22,37,58,0.10);--sea:#1E8A8C;--sea-d:#15686A;--gold:#D9A03A;--gold-soft:#FFF0CC;--night:#0F1B2D;--shadow:0 10px 30px rgba(22,37,58,0.08);--serif:'Fraunces','Gelasio',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1622;--bg2:#121D2B;--surface:#172334;--ink:#EDE8DC;--ink-soft:#A9B4C0;--line:rgba(237,232,220,0.12);--sea:#43B8BA;--sea-d:#6FD0D2;--gold-soft:#2B2616;--shadow:0 10px 30px rgba(0,0,0,0.35)}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--sea-d)}
+.container{max-width:820px;margin:0 auto;padding:0 20px}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.65em 1.2em;border-radius:99px;font:600 .9rem/1 var(--sans);text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s,transform .2s}
+.btn:hover{box-shadow:inset 0 0 0 1.5px var(--sea);transform:translateY(-1px)}
+.hero-doc{padding:48px 0 8px;background:radial-gradient(700px 340px at 90% -20%,rgba(217,160,58,0.25),transparent 62%),radial-gradient(560px 320px at -10% 0%,rgba(30,138,140,0.14),transparent 62%)}
+.eyebrow{display:inline-block;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sea-d);background:rgba(30,138,140,0.12);padding:.55em 1em;border-radius:99px;margin-bottom:1rem}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:.5rem}
+.fecha{font-size:.88rem;color:var(--ink-soft)}
+article{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:1.6rem 1.4rem 2rem;margin:1.6rem 0 3rem}
+@media(min-width:700px){article{padding:2.4rem 2.6rem 2.8rem}}
+article h2{font-size:1.3rem;margin:2.1rem 0 .6rem;color:var(--ink)}
+article h2:first-of-type{margin-top:.4rem}
+article p+p{margin-top:.9rem}
+article ul{padding-left:1.2rem;margin:.6rem 0}
+article li{margin:.35rem 0}
+article li::marker{color:var(--gold)}
+footer{background:var(--night);color:rgba(237,232,220,.75);padding:34px 0;text-align:center;font-size:.88rem}
+footer strong{font-family:var(--serif);color:#fff;font-size:1.15rem;display:block;margin-bottom:.3rem}
+footer a{color:inherit}
 </style>
 </head>
 <body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><i></i>Reepi</a>
+    <a href="index.html" class="btn">← Volver a Reepi</a>
+  </div>
+</header>
 <main>
-<a class="volver" href="index.html">← Volver a Reepi</a>
-
-<h1>Política de privacidad</h1>
-<p class="fecha">Última actualización: 15 de diciembre de 2026</p>
-
+  <div class="hero-doc"><div class="container">
+    <span class="eyebrow">Tus datos</span>
+    <h1>Política de privacidad</h1>
+    <p class="fecha">Última actualización: 15 de diciembre de 2026</p>
+  </div></div>
+  <div class="container">
+    <article>
 <h2>1. Responsable del tratamiento</h2>
 <ul>
 <li><strong>Responsable:</strong> Enrique García López</li>
@@ -67,8 +95,14 @@ footer{text-align:center;font-size:.8rem;opacity:.7;padding:1.5rem 20px}
 
 <h2>8. Cambios</h2>
 <p>Podemos actualizar esta política; la fecha de la última revisión figura al principio.</p>
-
+    </article>
+  </div>
 </main>
-<footer>© 2026 Enrique García López · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></footer>
+<footer>
+  <div class="container">
+    <strong>Reepi</strong>
+    <p>© 2026 Enrique García López · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></p>
+  </div>
+</footer>
 </body>
 </html>
