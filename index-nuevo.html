@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reepi — Tu aliado cultural familiar</title>
+  <meta name="description" content="Reepi es un asistente de inteligencia artificial que recomienda películas, libros, series, juegos y planes para familias, con criterio y sin sermones." />
+  <meta name="theme-color" content="#FBF8F2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #FBF8F2;
+      --bg2:       #F3EEE3;
+      --surface:   #FFFFFF;
+      --ink:       #16253A;
+      --ink-soft:  #52616F;
+      --line:      rgba(22,37,58,0.10);
+      --sea:       #1E8A8C;
+      --sea-d:     #15686A;
+      --gold:      #D9A03A;
+      --gold-soft: #FFF0CC;
+      --night:     #0F1B2D;
+      --night-2:   #18283F;
+      --cream:     #FBF8F2;
+      --shadow:    0 10px 30px rgba(22,37,58,0.08);
+      --serif: 'Fraunces', 'Gelasio', Georgia, serif;
+      --sans:  'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1622; --bg2: #121D2B; --surface: #172334;
+        --ink: #EDE8DC; --ink-soft: #A9B4C0; --line: rgba(237,232,220,0.12);
+        --sea: #43B8BA; --sea-d: #6FD0D2; --gold-soft: #2B2616;
+        --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--sea-d); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(1.8rem, 4.6vw, 2.7rem); margin-bottom: 0.9rem; }
+    h3 { font-size: 1.15rem; }
+    .eyebrow { display: inline-block; font: 600 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sea-d); background: rgba(30,138,140,0.12); padding: 0.55em 1em; border-radius: 99px; margin-bottom: 1.1rem; }
+    .lead { color: var(--ink-soft); font-size: 1.1rem; max-width: 640px; }
+    .center { text-align: center; }
+    .center .lead { margin-left: auto; margin-right: auto; }
+    p + p { margin-top: 1rem; }
+
+    /* Botones */
+    .btn { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.85em 1.5em; border-radius: 99px; font: 600 0.98rem/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, filter .2s; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 20px rgba(22,37,58,0.18); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-tg { background: #229ED9; color: #fff; }
+    .btn-wa { background: #1FA855; color: #fff; }
+    .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+    .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--sea), 0 8px 20px rgba(22,37,58,0.12); }
+    .btn-white { background: #fff; color: #16253A; }
+    .btn-patreon { background: #FF424D; color: #fff; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .center .btn-group { justify-content: center; }
+
+    /* Cabecera */
+    .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 85%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; position: relative; }
+    .brand { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .nav-links { display: none; gap: 1.6rem; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--sea-d); }
+    .nav-right { display: flex; align-items: center; gap: 0.7rem; }
+    .nav-cta { padding: 0.65em 1.2em; font-size: 0.9rem; }
+    .nav-toggle { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
+    .nav-toggle-icon { width: 18px; height: 14px; position: relative; display: block; }
+    .nav-toggle-icon span { position: absolute; left: 0; width: 100%; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .25s, opacity .25s, top .25s; }
+    .nav-toggle-icon span:nth-child(1) { top: 0; } .nav-toggle-icon span:nth-child(2) { top: 6px; } .nav-toggle-icon span:nth-child(3) { top: 12px; }
+    .nav-toggle.open .nav-toggle-icon span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    .nav-toggle.open .nav-toggle-icon span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open .nav-toggle-icon span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+    .nav-menu { position: absolute; right: 20px; top: 70px; width: min(300px, calc(100vw - 40px)); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(22,37,58,0.2); padding: 0.6rem; display: none; flex-direction: column; }
+    .nav-menu.open { display: flex; }
+    .nav-menu a { padding: 0.7rem 0.9rem; border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 500; }
+    .nav-menu a:hover { background: var(--bg2); }
+    @media (min-width: 900px) { .nav-links { display: flex; } .nav-toggle { display: none; } }
+    @media (max-width: 899px) { .nav-cta { display: none; } }
+
+    /* Portada */
+    #hero { padding: 56px 0 96px; position: relative; background:
+      radial-gradient(800px 480px at 88% -8%, rgba(217,160,58,0.30), transparent 62%),
+      radial-gradient(640px 420px at -8% 12%, rgba(30,138,140,0.17), transparent 62%), var(--bg); }
+    .hero-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; } #hero { padding: 80px 0 120px; } }
+    #hero h1 { font-size: clamp(2.5rem, 7vw, 4.2rem); margin-bottom: 1.2rem; }
+    #hero h1 em { font-style: normal; background: linear-gradient(transparent 64%, rgba(217,160,58,0.45) 0); }
+    .hero-sub { font-size: 1.2rem; color: var(--ink-soft); max-width: 520px; margin-bottom: 1.8rem; }
+    .hero-meta { margin-top: 1.3rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .hero-meta span::before { content: '✓ '; color: var(--sea); font-weight: 700; }
+    .hero-visual { position: relative; display: flex; justify-content: center; padding: 10px 0 40px; }
+    .phone { width: 262px; height: 520px; border: 10px solid #16253A; border-radius: 40px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px rgba(22,37,58,0.28), 0 0 0 1px rgba(22,37,58,0.08); position: relative; }
+    .phone img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; animation: pan 26s ease-in-out infinite alternate; }
+    @keyframes pan { 0%, 10% { object-position: 50% 0%; } 90%, 100% { object-position: 50% 100%; } }
+    .emblema { position: absolute; left: 0; bottom: 0; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FFF8E8, #FBF8F2 70%); box-shadow: 0 14px 34px rgba(22,37,58,0.22); display: grid; place-items: center; animation: flota 6s ease-in-out infinite; }
+    .emblema img { width: 128px; height: auto; }
+    @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (max-width: 480px) { .emblema { width: 130px; height: 130px; left: -4px; } .emblema img { width: 98px; } }
+    .ola { position: absolute; left: 0; right: 0; bottom: -1px; line-height: 0; }
+    .ola svg { width: 100%; height: 70px; display: block; }
+    .ola path { fill: var(--bg); }
+
+    /* Qué es */
+    .dos-col { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .dos-col { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
+    .cita-card { background: linear-gradient(160deg, var(--gold-soft), var(--surface)); border: 1px solid var(--line); border-radius: 24px; padding: 2rem 1.8rem; box-shadow: var(--shadow); position: relative; }
+    .cita-card::before { content: '“'; font-family: var(--serif); font-size: 5rem; line-height: 0.6; color: var(--gold); display: block; margin-bottom: 0.6rem; }
+    .cita-card p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.4; }
+    .cita-card cite { display: block; margin-top: 1rem; font: 500 0.85rem var(--sans); color: var(--ink-soft); font-style: normal; }
+
+    /* Comunidad y coste */
+    .band { background: var(--bg2); }
+    .stats { display: grid; gap: 1.2rem; margin-top: 2rem; }
+    @media (min-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 2rem 1.6rem; box-shadow: var(--shadow); }
+    .stat-num { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 7vw, 3.6rem); line-height: 1; color: var(--sea-d); margin-bottom: 0.6rem; }
+    .stat-label { color: var(--ink-soft); font-size: 1.02rem; }
+    .nota { font-size: 0.85rem; color: var(--ink-soft); margin-top: 1.2rem; }
+    .coste-row { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+    @media (min-width: 700px) { .coste-row { grid-template-columns: repeat(3, 1fr); } }
+    .coste-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    @media (min-width: 700px) { .coste-item { flex-direction: column; align-items: flex-start; gap: 0.2rem; } }
+    .coste-item strong { font-family: var(--serif); font-size: 1.5rem; color: var(--sea-d); }
+    .coste-item span { font-size: 0.9rem; color: var(--ink-soft); }
+
+    /* Tarjetas */
+    .grid { display: grid; gap: 1rem; margin-top: 2.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22,37,58,0.13); }
+    .card h3 { margin: 0.9rem 0 0.4rem; }
+    .card p { font-size: 0.97rem; color: var(--ink-soft); margin: 0; }
+    .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: var(--gold-soft); }
+    .grid .card:nth-child(3n+2) .ico { background: rgba(30,138,140,0.14); }
+    .grid .card:nth-child(3n) .ico { background: rgba(139,58,42,0.12); }
+    a.card { text-decoration: none; color: inherit; display: block; }
+    .fuentes .card { padding: 1.2rem 1.3rem; }
+    .fuentes .card h3 { font-size: 1.02rem; margin-top: 0.7rem; }
+
+    /* Pasos */
+    .pasos { display: grid; gap: 1rem; margin-top: 2.2rem; align-items: start; }
+    @media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+    .paso { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; box-shadow: var(--shadow); }
+    .paso-n { width: 40px; height: 40px; border-radius: 50%; background: var(--sea); color: #fff; display: grid; place-items: center; font: 700 1.05rem var(--serif); margin-bottom: 1rem; }
+    .paso p { color: var(--ink-soft); font-size: 0.97rem; margin-top: 0.5rem; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.6rem; }
+    .chips-titulo { text-align: center; margin-top: 2.2rem; font: 600 0.95rem var(--sans); color: var(--ink-soft); }
+    .chip { font-size: 0.86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 0.4em 0.9em; color: var(--ink); }
+
+    /* Carrusel de capturas */
+    .capturas h3 { text-align: center; margin: 3.2rem 0 0.4rem; font-size: 1.5rem; }
+    .capturas .nota { text-align: center; margin-top: 0.2rem; }
+    .carrusel { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.4rem 20px 1.6rem; margin: 0 -20px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .shot { flex: 0 0 214px; scroll-snap-align: center; cursor: pointer; text-align: center; }
+    .shot .frame { height: 400px; border: 8px solid #16253A; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 16px 34px rgba(22,37,58,0.2); transition: transform .25s; }
+    .shot:hover .frame { transform: translateY(-5px); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+    .shot span { display: block; margin-top: 0.8rem; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+
+    /* Colabora (sección oscura) */
+    .oscura { background: radial-gradient(700px 360px at 80% 0%, rgba(217,160,58,0.16), transparent 60%), linear-gradient(180deg, var(--night), var(--night-2)); color: #EDE8DC; }
+    .oscura h2 { color: #fff; }
+    .oscura .lead, .oscura p { color: rgba(237,232,220,0.82); }
+    .oscura .eyebrow { background: rgba(217,160,58,0.16); color: #F1C46B; }
+    .oscura a { color: #F1C46B; }
+    .cita-grande { margin: 3rem auto 2.4rem; max-width: 720px; text-align: center; font-family: var(--serif); font-size: clamp(1.25rem, 3.4vw, 1.7rem); line-height: 1.4; color: #fff; }
+    .cita-grande::before { content: '“'; display: block; font-size: 4rem; line-height: 0.6; color: var(--gold); }
+    .cita-grande cite { display: block; margin-top: 0.9rem; font: 500 0.88rem var(--sans); color: rgba(237,232,220,0.65); font-style: normal; }
+    .don-grid { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .don { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 1.6rem 1.3rem; text-align: center; }
+    .don .ico { margin: 0 auto 0.8rem; background: rgba(217,160,58,0.18); }
+    .don h3 { color: #fff; margin-bottom: 0.5rem; }
+    .don p { font-size: 0.93rem; margin-bottom: 0.9rem; }
+    .don img.portada { width: 150px; height: auto; margin: 0 auto 1rem; border-radius: 4px; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+    .donativo-dato { display: inline-block; font: 600 0.92rem var(--sans); letter-spacing: 0.03em; color: #16253A; background: #F1C46B; border-radius: 99px; padding: 0.55em 1.1em; cursor: pointer; transition: filter .2s; text-decoration: none; word-break: break-all; }
+    .donativo-dato:hover { filter: brightness(1.08); }
+    .donativo-dato.copiado { background: #8EDFC4; }
+    .tiny { font-size: 0.76rem !important; opacity: 0.7; margin: 0.6rem 0 0 !important; }
+    .patreon { margin-top: 2rem; border-radius: 26px; padding: 2rem 1.4rem; text-align: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(217,160,58,0.4); }
+    .patreon h3 { color: #fff; font-size: 1.4rem; margin: 0.3rem 0; }
+    .niveles { display: grid; gap: 0.8rem; margin: 1.5rem 0; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); text-align: left; }
+    .nivel { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.1rem; }
+    .nivel.top { border-color: var(--gold); background: rgba(217,160,58,0.14); }
+    .nivel b { display: block; font-family: var(--serif); color: #F1C46B; font-size: 0.98rem; margin: 0.2rem 0; }
+    .nivel .precio { color: #fff; font: 700 1.2rem var(--serif); }
+    .nivel .precio small { font: 400 0.75rem var(--sans); opacity: 0.6; }
+    .nivel div:last-child { font-size: 0.82rem; color: rgba(237,232,220,0.7); margin-top: 0.4rem; }
+
+    /* Comentarios */
+    .coment-lista { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .coment { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem; box-shadow: var(--shadow); }
+    .coment p { font-family: var(--serif); font-size: 1.05rem; }
+    .coment cite { display: block; margin-top: 0.7rem; font-size: 0.85rem; color: var(--ink-soft); font-style: normal; }
+    .coment-vacio { grid-column: 1 / -1; text-align: center; color: var(--ink-soft); font-style: italic; }
+    .coment-aviso { font-size: 0.82rem; color: var(--ink-soft); max-width: 560px; margin: 1.2rem auto 0; text-align: center; }
+
+    /* Cierre */
+    #cta { background: radial-gradient(520px 320px at 100% 100%, rgba(217,160,58,0.55), transparent 70%), linear-gradient(120deg, #17707A 0%, #2A5F93 100%); color: #fff; text-align: center; padding: 84px 0; }
+    #cta h2 { color: #fff; }
+    #cta p { color: rgba(255,255,255,0.9); max-width: 520px; margin: 0 auto 1.8rem; font-size: 1.1rem; }
+    #cta .btn-group { justify-content: center; }
+
+    footer { background: var(--night); color: rgba(237,232,220,0.75); padding: 44px 0 36px; text-align: center; font-size: 0.9rem; }
+    footer strong { font-family: var(--serif); color: #fff; font-size: 1.2rem; display: block; margin-bottom: 0.3rem; }
+    footer .legal { max-width: 700px; margin: 1.4rem auto 0; font-size: 0.76rem; line-height: 1.6; opacity: 0.8; }
+    footer a { color: inherit; }
+
+    /* Lightbox y modal */
+    .lightbox { position: fixed; inset: 0; background: rgba(10,18,30,0.9); z-index: 200; display: none; overflow-y: auto; padding: 2rem 1rem; cursor: zoom-out; }
+    .lightbox.open { display: block; }
+    .lightbox img { width: min(440px, 94vw); margin: 0 auto; border-radius: 14px; background: #fff; }
+    .lightbox-close { position: fixed; top: 10px; right: 18px; font-size: 2.4rem; color: #fff; line-height: 1; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(10,18,30,0.6); z-index: 210; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--surface); color: var(--ink); border-radius: 24px; padding: 2rem 1.6rem; max-width: 420px; width: 100%; position: relative; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+    .modal-box h3 { margin-bottom: 0.6rem; }
+    .modal-box .donativo-dato { background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); }
+    .modal-box .donativo-dato.copiado { background: #BDEBDC; }
+    .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: 0; font-size: 1.8rem; color: var(--ink-soft); cursor: pointer; }
+    .modal-nota { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Aparición suave */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .phone img, .emblema { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.857 4.25 12.96c-.656-.204-.67-.656.136-.971l11.057-4.264c.537-.194 1.01.131.851.496h-.4z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.122 1.527 5.854L0 24l6.302-1.511A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.659-.495-5.19-1.361l-.373-.217-3.742.897.94-3.638-.24-.386A9.934 9.934 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
+  <symbol id="i-patreon" viewBox="0 0 24 24"><path fill="currentColor" d="M14.82 2.41C11.89 2.41 9.5 4.8 9.5 7.74c0 2.93 2.39 5.32 5.32 5.32 2.93 0 5.31-2.39 5.31-5.32 0-2.94-2.38-5.33-5.31-5.33M2 21.6h3.5V2.41H2V21.6z"/></symbol>
+</svg>
+
+<!-- CABECERA -->
+<header class="site-header">
+  <div class="container">
+    <a href="#hero" class="brand"><i></i>Reepi</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#que-es">Qué es</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#colabora">Colabora</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <a href="https://t.me/Reepibot" class="btn btn-tg nav-cta"><svg><use href="#i-tg"/></svg>Hablar con Reepi</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú" onclick="toggleNavMenu()">
+        <span class="nav-toggle-icon"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <a href="#hero" onclick="cerrarNavMenu()">Inicio</a>
+      <a href="#que-es" onclick="cerrarNavMenu()">Qué es Reepi</a>
+      <a href="#comunidad" onclick="cerrarNavMenu()">Comunidad</a>
+      <a href="#que-hace" onclick="cerrarNavMenu()">Qué puede hacer</a>
+      <a href="#como-funciona" onclick="cerrarNavMenu()">Cómo funciona</a>
+      <a href="#fuentes" onclick="cerrarNavMenu()">Fuentes</a>
+      <a href="#coste" onclick="cerrarNavMenu()">Cuánto cuesta</a>
+      <a href="#colabora" onclick="cerrarNavMenu()">Colabora</a>
+      <a href="#comentarios" onclick="cerrarNavMenu()">Comentarios</a>
+      <a href="#contacto" onclick="cerrarNavMenu()">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PORTADA -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Agente cultural para familias</span>
+        <h1>Tu aliado cultural para <em>familias con criterio</em></h1>
+        <p class="hero-sub">Para las familias que no quieren perder el tiempo con contenido mediocre. Pregúntale por una película, un libro o un plan y te responde con honestidad.</p>
+        <div class="btn-group">
+          <a href="https://t.me/Reepibot" class="btn btn-tg"><svg><use href="#i-tg"/></svg>Abrir en Telegram</a>
+          <button type="button" onclick="abrirModalWA(); return false;" class="btn btn-wa"><svg><use href="#i-wa"/></svg>Hablar por WhatsApp</button>
+        </div>
+        <div class="hero-meta">
+          <span>Gratis</span><span>Sin apps que instalar</span><span>Sin sermones</span>
+        </div>
+        <p class="hero-meta" style="margin-top:0.9rem; display:block;">Reepi es un asistente de inteligencia artificial.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="phone"><img src="capturas/valoracion-pelicula.jpg" alt="Conversación real con Reepi valorando una película" /></div>
+        <div class="emblema"><img src="img/reepi-emblema.png" alt="Reepi, el ratón caballero en su barca" /></div>
+      </div>
+    </div>
+    <div class="ola" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40 C 180 10, 360 70, 540 40 S 900 10, 1080 40 S 1320 60, 1440 30 L1440 70 L0 70 Z"/></svg></div>
+  </section>
+
+  <!-- QUÉ ES -->
+  <section id="que-es">
+    <div class="container dos-col reveal">
+      <div>
+        <span class="eyebrow">El proyecto</span>
+        <h2>¿Qué es Reepi?</h2>
+        <p>Reepi es un agente cultural para familias que quieren educar a sus hijos en la belleza, los clásicos y los valores. Su nombre viene de <em>Reepicheep</em>, el intrépido ratón caballero de las <em>Crónicas de Narnia</em> — pequeño en tamaño, inmenso en coraje y nobleza.</p>
+        <p>Como él, Reepi navega por el vasto océano de la cultura para traerte lo mejor: películas que emocionan sin envenenar, libros que forman el carácter, juegos que reúnen a la familia y planes que dejan recuerdos.</p>
+        <p>Reepi no prohíbe nada. Informa, contextualiza y recomienda, dejando la decisión final en manos de cada familia.</p>
+      </div>
+      <blockquote class="cita-card">
+        <p>La nobleza no es una cuestión de sangre, sino de lo que uno elige amar y defender.</p>
+        <cite>— inspirado en Reepicheep, <em>La Travesía del Viajero del Alba</em></cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- COMUNIDAD -->
+  <section id="comunidad" class="band">
+    <div class="container reveal">
+      <span class="eyebrow">La comunidad</span>
+      <h2>Familias que ya confían en Reepi</h2>
+      <p class="lead">Reepi crece de boca en boca, de una familia a otra.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-num">+670</span><span class="stat-label">familias han hablado con Reepi</span></div>
+        <div class="stat"><span class="stat-num">~82</span><span class="stat-label">mensajes de media los viernes y sábados (con picos de hasta 171 en un solo día)</span></div>
+      </div>
+      <p class="nota">Datos de diciembre de 2026: familias distintas registradas en Telegram y WhatsApp y mensajes de los viernes y sábados de los últimos 30 días.</p>
+    </div>
+  </section>
+
+  <!-- QUÉ PUEDE HACER -->
+  <section id="que-hace">
+    <div class="container reveal">
+      <span class="eyebrow">Capacidades</span>
+      <h2>¿Qué puede hacer Reepi?</h2>
+      <p class="lead">Pregúntale lo que necesites. Reepi conoce su territorio y responde como un buen amigo que ha leído mucho y tiene buen gusto.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🎬</div><h3>Películas</h3><p>Recomendaciones por edad, temática o estado de ánimo. Con contexto y sin spoilers.</p></div>
+        <div class="card"><div class="ico">📚</div><h3>Libros</h3><p>Desde los primeros lectores hasta la gran literatura. Clásicos y contemporáneos.</p></div>
+        <div class="card"><div class="ico">🎲</div><h3>Juegos de mesa</h3><p>Los que reúnen a la familia, estimulan la imaginación y duran décadas.</p></div>
+        <div class="card"><div class="ico">📺</div><h3>Series</h3><p>Para ver juntos o para los mayores. Con indicación clara de lo que contienen.</p></div>
+        <div class="card"><div class="ico">🎵</div><h3>Música y podcasts</h3><p>Lo que merece acompañar vuestros trayectos, cenas y tardes de lectura.</p></div>
+        <div class="card"><div class="ico">🌳</div><h3>Planes y parques</h3><p>Ideas para salir en familia. Naturaleza, cultura y aventura al alcance de la mano.</p></div>
+        <div class="card"><div class="ico">🕹️</div><h3>Videojuegos</h3><p>Valoramos por edad, contenido y valores — violencia, lenguaje, mecánicas y mensaje de fondo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" class="band">
+    <div class="container reveal">
+      <span class="eyebrow">Guía rápida</span>
+      <h2>Cómo funciona</h2>
+      <p class="lead">Sin apps que instalar, sin suscripciones, sin algoritmos opacos. Solo una conversación honesta.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div class="paso-n">1</div>
+          <h3>Abre Telegram / WhatsApp</h3>
+          <p>Busca el bot de Reepi en Telegram o pulsa el botón de WhatsApp para empezar. No hace falta registrarte en ningún sitio nuevo.</p>
+        </div>
+        <div class="paso">
+          <div class="paso-n">2</div>
+          <h3>Pregunta lo que necesitas</h3>
+          <p>En lenguaje natural, sin formularios. Mira algunos ejemplos justo debajo.</p>
+        </div>
+        <div class="paso">
+          <div class="paso-n">3</div>
+          <h3>Recibe una recomendación razonada</h3>
+          <p>Reepi te responde con opciones concretas, el porqué de cada una y lo que debes saber antes de decidir. Tú mandas siempre.</p>
+        </div>
+      </div>
+
+      <p class="chips-titulo">Prueba a preguntarle, por ejemplo:</p>
+      <div class="chips">
+        <span class="chip">&#x201C;Valora la película Proyecto Hail Mary de 2026&#x201D;</span>
+        <span class="chip">&#x201C;Valora el libro El Refugio Secreto de Pedro Urvi&#x201D;</span>
+        <span class="chip">&#x201C;Valora la serie de Disney Tripulación Perdida&#x201D;</span>
+        <span class="chip">&#x201C;Dime una peli para ver en familia esta noche&#x201D;</span>
+        <span class="chip">&#x201C;Libros para un niño de 9 años que ya leyó Narnia&#x201D;</span>
+        <span class="chip">&#x201C;Juego de mesa para 6 personas&#x201D;</span>
+        <span class="chip">&#x201C;Plan para niños en Madrid&#x201D;</span>
+        <span class="chip">&#x201C;Podcast de historia para niños&#x201D;</span>
+        <span class="chip">&#x201C;Valora el videojuego GTA para un niño de 12 años&#x201D;</span>
+        <span class="chip">&#x201C;Recomiéndame un videojuego de PC para niño de 12 años&#x201D;</span>
+      </div>
+
+      <div class="capturas">
+        <h3>Así es una conversación real con Reepi</h3>
+        <div class="carrusel">
+          <div class="shot" onclick="abrirLightbox('img-cap1')"><div class="frame"><img id="img-cap1" src="capturas/peli-aventuras.jpg" alt="Conversación Reepi – película de aventuras" loading="lazy" /></div><span>Peli de aventuras</span></div>
+          <div class="shot" onclick="abrirLightbox('img-cap2')"><div class="frame"><img id="img-cap2" src="capturas/valoracion-pelicula.jpg" alt="Conversación Reepi – valoración película" loading="lazy" /></div><span>Valoración de película</span></div>
+          <div class="shot" onclick="abrirLightbox('img-cap3')"><div class="frame"><img id="img-cap3" src="capturas/valoracion-serie.jpg" alt="Conversación Reepi – valoración serie" loading="lazy" /></div><span>Valoración de serie</span></div>
+          <div class="shot" onclick="abrirLightbox('img-cap4')"><div class="frame"><img id="img-cap4" src="capturas/recomendacion-videojuego.jpg" alt="Conversación Reepi – recomendación de videojuego" loading="lazy" /></div><span>Recomendación personalizada</span></div>
+          <div class="shot" onclick="abrirLightbox('img-cap5')"><div class="frame"><img id="img-cap5" src="capturas/valoracion-videojuego.jpg" alt="Conversación Reepi – valoración de videojuego" loading="lazy" /></div><span>Valoración de videojuego</span></div>
+          <div class="shot" onclick="abrirLightbox('img-cap6')"><div class="frame"><img id="img-cap6" src="capturas/videojuego-adiccion.jpg" alt="Conversación Reepi – videojuego y adicción" loading="lazy" /></div><span>Videojuego y adicción</span></div>
+        </div>
+        <p class="nota">Desliza para ver más y pulsa cualquier captura para ampliarla</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes">
+    <div class="container reveal fuentes">
+      <span class="eyebrow">Fuentes de referencia</span>
+      <h2>¿De dónde sacamos el criterio?</h2>
+      <p class="lead">Reepi contrasta sus recomendaciones con las mejores fuentes de análisis cultural desde una perspectiva de valores. Estas son las que consultamos:</p>
+      <div class="grid">
+        <a class="card" href="https://padresguardametas.com" target="_blank" rel="noopener"><div class="ico">🥅</div><h3>Padres Guardametas</h3><p>Reseñas de libros para familias con criterio y sin rodeos.</p></a>
+        <a class="card" href="https://delibris.org" target="_blank" rel="noopener"><div class="ico">📖</div><h3>Delibris.org</h3><p>Reseñas de libros desde una perspectiva cristiana. Referencia principal para literatura.</p></a>
+        <a class="card" href="https://aceprensa.com" target="_blank" rel="noopener"><div class="ico">✒️</div><h3>Aceprensa</h3><p>Crítica cultural cristiana de referencia. Análisis con profundidad y contexto.</p></a>
+        <a class="card" href="https://www.imdb.com/whattowatch/parentsguide" target="_blank" rel="noopener"><div class="ico">🎬</div><h3>IMDb Parents Guide</h3><p>Guía detallada de contenido para padres. Información objetiva sobre cada película.</p></a>
+        <a class="card" href="https://www.famiplay.com" target="_blank" rel="noopener"><div class="ico">🎮</div><h3>Famiplay</h3><p>Recomendaciones de juegos y entretenimiento digital para toda la familia.</p></a>
+        <a class="card" href="https://klinema.com" target="_blank" rel="noopener"><div class="ico">🎞️</div><h3>Klinema</h3><p>Cine con valores. Selección y análisis de películas recomendables para familias.</p></a>
+        <a class="card" href="https://www.revistamision.com" target="_blank" rel="noopener"><div class="ico">📰</div><h3>Revista Misión</h3><p>Publicación católica de referencia con análisis cultural y actualidad.</p></a>
+        <a class="card" href="https://decine21.com" target="_blank" rel="noopener"><div class="ico">🎥</div><h3>Decine21</h3><p>Crítica y análisis de cine con guías para padres y clasificación por edades.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COSTE -->
+  <section id="coste" class="band">
+    <div class="container reveal">
+      <span class="eyebrow">Transparencia</span>
+      <h2>¿Cuánto cuesta cada mensaje?</h2>
+      <p class="lead">Reepi es gratuito, pero responder no lo es. Estos son los costes reales de diciembre de 2026, por cada mensaje que recibe.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-num">0,07 $</span><span class="stat-label">cuesta de media cada mensaje que le envías a Reepi</span></div>
+        <div class="stat"><span class="stat-num">≈ 120 $</span><span class="stat-label">al mes cuesta mantener Reepi funcionando</span></div>
+      </div>
+      <div class="coste-row">
+        <div class="coste-item"><strong>0,042 $</strong><span>Inteligencia artificial (Claude)</span></div>
+        <div class="coste-item"><strong>0,020 $</strong><span>Envío por WhatsApp (Twilio)</span></div>
+        <div class="coste-item"><strong>0,008 $</strong><span>Automatización y números de teléfono</span></div>
+      </div>
+      <p class="nota">Cifras aproximadas, calculadas con los gastos reales del mes. Si te gusta Reepi, puedes ayudarnos a mantenerlo en la sección siguiente.</p>
+    </div>
+  </section>
+
+  <!-- COLABORA -->
+  <section id="colabora" class="oscura">
+    <div class="container reveal">
+      <span class="eyebrow">Apoya el proyecto</span>
+      <h2>Colabora con Reepi</h2>
+      <p>Reepi es una iniciativa gratuita cuyo único objetivo es ayudar a las familias a elegir bien qué películas, libros, series o videojuegos entran en casa. No hay publicidad — solo el deseo de que cada familia, tenga los recursos que tenga, acceda a las mismas buenas recomendaciones.</p>
+      <p>El Papa León XIV recuerda en su encíclica <em>Magnifica Humanitas</em> que, en la era de la inteligencia artificial, «entre los bienes que están destinados universalmente a todos, debemos incluir también las nuevas formas de propiedad: patentes, algoritmos, plataformas digitales, infraestructuras tecnológicas, datos», y que concentrarlos en pocas manos «alimenta la brecha entre incluidos y excluidos» (n. 67). Reepi quiere estar del lado correcto de esa brecha: por eso es, y seguirá siendo, gratuito para cualquier familia.</p>
+
+      <blockquote class="cita-grande">Que sea una luz para ti en lugares oscuros, cuando todas las demás se apagan<cite>Galadriel a Frodo — El Señor de los Anillos</cite></blockquote>
+
+      <p>Mantener esa luz encendida tiene un coste real: servidores, APIs, dominio y muchas horas de trabajo. Si Reepi te ha sido útil y quieres aportar tu granito de arena, cualquier ayuda es bienvenida — y no hace falta que sea grande.</p>
+
+      <div class="don-grid">
+        <div class="don">
+          <div class="ico">📱</div>
+          <h3>Bizum</h3>
+          <p>La forma más rápida. Abre Bizum en tu banco y envía al número:</p>
+          <span class="donativo-dato" onclick="copiar(this, '680764170')" title="Pulsa para copiar">680 76 41 70</span>
+          <p class="tiny">Pulsa para copiar</p>
+        </div>
+        <div class="don">
+          <div class="ico">🏦</div>
+          <h3>Transferencia</h3>
+          <p>A nombre de Enrique Garcia Lopez. Concepto: Reepi.</p>
+          <span class="donativo-dato" onclick="copiar(this, 'ES7801827402580201712048')" title="Pulsa para copiar">ES78 0182 7402 5802 0171 2048</span>
+          <p class="tiny">Pulsa para copiar</p>
+        </div>
+        <div class="don">
+          <a href="https://www.amazon.es/Crisp%C3%ADn-cascada-Enrique-Garc%C3%ADa-L%C3%B3pez-ebook/dp/B0HTK5SMBQ/ref=tmm_kin_swatch_0" target="_blank" rel="noopener"><img class="portada" src="img/crispin-portada.jpg" alt="Portada del libro Crispín y la gran Cascada, de Enrique García López" width="150" height="235" loading="lazy" /></a>
+          <h3>Nuestro cuento</h3>
+          <p>Compra «Crispín y la gran Cascada», el cuento de Enrique García López, en Amazon (edición Kindle). Con cada compra ayudas a mantener Reepi.</p>
+          <a class="donativo-dato" href="https://www.amazon.es/Crisp%C3%ADn-cascada-Enrique-Garc%C3%ADa-L%C3%B3pez-ebook/dp/B0HTK5SMBQ/ref=tmm_kin_swatch_0" target="_blank" rel="noopener" style="color:#16253A;">Ver en Amazon</a>
+        </div>
+      </div>
+
+      <blockquote class="cita-grande">Son los pequeños actos cotidianos de la gente corriente los que mantienen a raya la oscuridad. Sencillos actos de bondad y amor<cite>Gandalf — El Hobbit: Un viaje inesperado</cite></blockquote>
+
+      <div class="patreon">
+        <span class="eyebrow">Suscripción mensual</span>
+        <h3>Únete a la tripulación en Patreon</h3>
+        <p>Tres niveles de apoyo mensual, inspirados en las Crónicas de Narnia.</p>
+        <div class="niveles">
+          <div class="nivel"><div>⚔️</div><b>Compañero de travesía</b><div class="precio">3 €<small>/mes</small></div><div>🎖️ Diploma digital personalizado</div></div>
+          <div class="nivel"><div>🗡️</div><b>Guardia de la espada</b><div class="precio">5 €<small>/mes</small></div><div>🎖️ Diploma digital personalizado</div></div>
+          <div class="nivel top"><div>👑</div><b>Noble de Narnia</b><div class="precio">10 €<small>/mes</small></div><div>🎖️ Diploma digital personalizado</div></div>
+        </div>
+        <a href="https://www.patreon.com/c/reepi/membership" target="_blank" rel="noopener" class="btn btn-patreon" style="color:#fff;"><svg><use href="#i-patreon"/></svg>Apoyar en Patreon</a>
+      </div>
+      <p class="tiny center" style="margin-top:1.2rem !important;">Pulsa sobre el número o el IBAN para copiarlo al portapapeles.</p>
+    </div>
+  </section>
+
+  <!-- COMENTARIOS -->
+  <section id="comentarios">
+    <div class="container reveal center">
+      <span class="eyebrow">Vuestras palabras</span>
+      <h2>Comentarios de las familias</h2>
+      <p class="lead">Cuéntanos qué te ha parecido Reepi. Revisamos todos los comentarios antes de publicarlos.</p>
+      <div class="coment-lista" id="comentLista" style="text-align:left;"><p class="coment-vacio">Todavía no hay comentarios publicados.</p></div>
+      <div class="btn-group" style="margin-top:1.8rem;">
+        <a href="#" id="comentBoton" class="btn btn-ghost" target="_blank" rel="noopener">✍️ Escribir un comentario</a>
+      </div>
+      <p class="coment-aviso">Escribe solo tu nombre de pila y no incluyas datos personales ni de menores. Nos reservamos el derecho de no publicar comentarios ofensivos o que no tengan relación con Reepi.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="band">
+    <div class="container reveal center">
+      <span class="eyebrow">Contacto</span>
+      <h2>¿Tienes alguna pregunta?</h2>
+      <p class="lead">Si quieres sugerir contenido, reportar un error, proponer una colaboración o simplemente contarnos cómo está usando Reepi tu familia, escríbenos. Leemos todos los mensajes.</p>
+      <div class="btn-group" style="margin-top:1.6rem;">
+        <a href="mailto:iareepibot@gmail.com" class="btn btn-ghost"><svg><use href="#i-mail"/></svg>iareepibot@gmail.com</a>
+        <a href="https://www.instagram.com/iareepibot/" class="btn btn-ghost" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@iareepibot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section id="cta">
+    <div class="container">
+      <h2>La aventura empieza ahora</h2>
+      <p>Únete a las familias que ya navegan con Reepi hacia aguas más nobles.</p>
+      <div class="btn-group">
+        <a href="https://t.me/Reepibot" class="btn btn-white"><svg><use href="#i-tg"/></svg>Hablar con Reepi</a>
+        <button type="button" onclick="abrirModalWA(); return false;" class="btn btn-white"><svg><use href="#i-wa"/></svg>Hablar por WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Reepi</strong>
+    <p>Inspirado en Reepicheep, el ratón caballero de C.S. Lewis</p>
+    <p style="font-size:0.82rem; margin-top:0.3em;">"Por pequeño que sea, un corazón noble no conoce límites."</p>
+    <p class="legal">© 2026 Enrique García López. Todos los derechos reservados sobre los contenidos propios de esta web.<br>Reepi es un asistente de inteligencia artificial: sus recomendaciones son orientativas, pueden contener errores y la decisión final corresponde siempre a cada familia. Elabora sus respuestas con palabras propias a partir de información pública, indicando siempre la fuente. Los nombres, marcas, obras y reseñas mencionados pertenecen a sus respectivos titulares y se citan con fines informativos. Si eres titular de algún contenido y tienes dudas, escríbenos a <a href="mailto:iareepibot@gmail.com">iareepibot@gmail.com</a> y lo revisaremos.<br><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Política de privacidad</a></p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="cerrarLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- MODAL WHATSAPP -->
+<div class="modal-overlay" id="modalWA" onclick="cerrarModalWA(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="cerrarModalWA()">&times;</button>
+    <h3>💬 ¡Habla con Reepi en WhatsApp!</h3>
+    <p class="modal-nota">Pulsa sobre el número para copiarlo y búscalo en WhatsApp para empezar.</p>
+    <p style="text-align:center; margin: 1.4rem 0;">
+      <span class="donativo-dato" onclick="copiar(this, '+18447034500')" title="Pulsa para copiar" style="font-size:1.1rem; padding:0.6em 1.2em;">+1 (844) 703-4500</span>
+    </p>
+    <p>Pregunta lo que necesites — películas, libros, series, juegos o planes para tu familia. 🐭⚔️</p>
+  </div>
+</div>
+
+<script>
+  // Aparición suave al hacer scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Copiar al portapapeles con fallback
+  function copiar(el, texto) {
+    const orig = el.textContent;
+    const confirmar = () => {
+      el.textContent = '✓ Copiado';
+      el.classList.add('copiado');
+      setTimeout(() => { el.textContent = orig; el.classList.remove('copiado'); }, 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(confirmar).catch(() => fallback(texto, confirmar));
+    } else {
+      fallback(texto, confirmar);
+    }
+  }
+  function fallback(texto, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  // Menú de navegación
+  function toggleNavMenu() {
+    document.getElementById('navToggle').classList.toggle('open');
+    document.getElementById('navMenu').classList.toggle('open');
+    const abierto = document.getElementById('navMenu').classList.contains('open');
+    document.getElementById('navToggle').setAttribute('aria-expanded', abierto);
+  }
+  function cerrarNavMenu() {
+    document.getElementById('navToggle').classList.remove('open');
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('navToggle').setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', (e) => {
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !toggle.contains(e.target)) {
+      cerrarNavMenu();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { cerrarNavMenu(); cerrarLightbox(); document.getElementById('modalWA').classList.remove('open'); }
+  });
+
+  // Comentarios moderados
+  // 1) Pega aquí el enlace del Google Form (vacío = se usa el correo)
+  const COMENTARIOS_FORM_URL = '';
+  // 2) Pega aquí el enlace CSV publicado de la pestaña "Publicados" de la hoja
+  const COMENTARIOS_CSV_URL = '';
+  (function () {
+    const boton = document.getElementById('comentBoton');
+    boton.href = COMENTARIOS_FORM_URL || 'mailto:iareepibot@gmail.com?subject=Comentario%20para%20la%20web%20de%20Reepi';
+    if (!COMENTARIOS_CSV_URL) return;
+    function parseCSV(t) {
+      const filas = []; let fila = [], campo = '', q = false;
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (q) {
+          if (c === '"' && t[i + 1] === '"') { campo += '"'; i++; }
+          else if (c === '"') q = false;
+          else campo += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { fila.push(campo); campo = ''; }
+        else if (c === '\n') { fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+        else if (c !== '\r') campo += c;
+      }
+      if (campo || fila.length) { fila.push(campo); filas.push(fila); }
+      return filas;
+    }
+    fetch(COMENTARIOS_CSV_URL).then(r => r.text()).then(t => {
+      const items = parseCSV(t).filter(f => f[2] && f[2].trim());
+      if (!items.length) return;
+      const lista = document.getElementById('comentLista');
+      lista.textContent = '';
+      items.slice(0, 30).forEach(f => {
+        const d = document.createElement('div'); d.className = 'coment';
+        const p = document.createElement('p'); p.textContent = f[2].trim().slice(0, 600);
+        const c = document.createElement('cite'); c.textContent = '— ' + ((f[1] || '').trim().slice(0, 40) || 'Una familia');
+        d.appendChild(p); d.appendChild(c); lista.appendChild(d);
+      });
+    }).catch(() => {});
+  })();
+
+  // Lightbox capturas
+  function abrirLightbox(id) {
+    const img = document.getElementById(id);
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.getElementById('lightbox').scrollTop = 0;
+  }
+  function cerrarLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  // Modal WhatsApp
+  function abrirModalWA() {
+    document.getElementById('modalWA').classList.add('open');
+  }
+  function cerrarModalWA(e) {
+    if (!e || e.target === document.getElementById('modalWA') || e.currentTarget.classList.contains('modal-close')) {
+      document.getElementById('modalWA').classList.remove('open');
+    }
+  }
+</script>
+</body>
+</html>
