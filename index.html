@@ -151,6 +151,21 @@
     .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
     .card { background: var(--parchment-dk); border: 1px solid rgba(184,135,42,0.35); border-radius: 2px; padding: 1.4rem 1.2rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px var(--shadow); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+    .stat { background: var(--parchment-dk); border: 1px solid rgba(184,135,42,0.35); border-radius: 2px; padding: 1.6rem 1.2rem; text-align: center; }
+    .stat-num { display: block; font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3rem); color: var(--rust); line-height: 1.1; }
+    .stat-label { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink-lt); }
+    .stat-nota, .coment-aviso { font-size: 0.82rem; font-style: italic; opacity: 0.85; margin-top: 1rem; }
+    .coste-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .coste-item { background: var(--parchment); border: 1px solid rgba(184,135,42,0.35); border-radius: 2px; padding: 1rem 0.8rem; text-align: center; }
+    .coste-item strong { display: block; font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--teal); }
+    .coste-item span { display: block; font-size: 0.85rem; color: var(--ink-lt); line-height: 1.4; margin-top: 0.2rem; }
+    .coment-lista { margin-top: 1.6rem; display: grid; gap: 1rem; }
+    .coment { background: var(--parchment-dk); border-left: 3px solid var(--gold); padding: 1rem 1.2rem; border-radius: 2px; }
+    .coment p { margin: 0 0 0.4em; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .coment cite { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--gold); font-style: normal; }
+    .coment-vacio { text-align: center; font-style: italic; opacity: 0.8; }
+    .legal { max-width: 640px; margin: 1.2rem auto 0; padding: 0 20px; font-size: 0.75rem; line-height: 1.5; font-style: normal; opacity: 0.8; }
     .card-icon { font-size: 2.2rem; display: block; margin-bottom: 0.7rem; }
     .card h3 { font-size: 0.9rem; letter-spacing: 0.1em; color: var(--rust); margin-bottom: 0.4rem; }
     .card p { font-size: 0.88rem; color: var(--ink-lt); margin: 0; }
@@ -292,10 +307,13 @@
   <div class="nav-menu" id="navMenu">
     <a href="#hero" onclick="cerrarNavMenu()">Inicio</a>
     <a href="#que-es" onclick="cerrarNavMenu()">Qué es Reepi</a>
+    <a href="#comunidad" onclick="cerrarNavMenu()">Comunidad</a>
     <a href="#que-hace" onclick="cerrarNavMenu()">Qué puede hacer</a>
     <a href="#como-funciona" onclick="cerrarNavMenu()">Cómo funciona</a>
     <a href="#fuentes" onclick="cerrarNavMenu()">Fuentes</a>
+    <a href="#coste" onclick="cerrarNavMenu()">Cuánto cuesta</a>
     <a href="#colabora" onclick="cerrarNavMenu()">Colabora</a>
+    <a href="#comentarios" onclick="cerrarNavMenu()">Comentarios</a>
     <a href="#contacto" onclick="cerrarNavMenu()">Contacto</a>
   </div>
 </nav>
@@ -335,6 +353,21 @@
     <p>Como él, Reepi navega por el vasto océano de la cultura para traerte lo mejor: películas que emocionan sin envenenar, libros que forman el carácter, juegos que reúnen a la familia y planes que dejan recuerdos.</p>
     <blockquote>"La nobleza no es una cuestión de sangre, sino de lo que uno elige amar y defender."<cite>— inspirado en Reepicheep, <em>La Travesía del Viajero del Alba</em></cite></blockquote>
     <p>Reepi no prohíbe nada. Informa, contextualiza y recomienda, dejando la decisión final en manos de cada familia.</p>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- COMUNIDAD -->
+  <section id="comunidad" class="reveal">
+    <span class="section-label">La comunidad</span>
+    <h2>Familias que ya confían en Reepi</h2>
+    <p>Reepi crece de boca en boca, de una familia a otra.</p>
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-num">+670</span><span class="stat-label">familias han hablado con Reepi</span></div>
+      <div class="stat"><span class="stat-num">~82</span><span class="stat-label">mensajes de media los viernes y sábados (con picos de hasta 171 en un solo día)</span></div>
+    </div>
+
+    <p class="stat-nota">Datos de diciembre de 2026: familias distintas registradas en Telegram y WhatsApp y mensajes de los viernes y sábados de los últimos 30 días.</p>
   </section>
 
   <hr class="rule" />
@@ -504,10 +537,28 @@
 
   <hr class="rule" />
 
+  <section id="coste" class="reveal">
+    <span class="section-label">Transparencia</span>
+    <h2>¿Cuánto cuesta cada mensaje?</h2>
+    <p>Reepi es gratuito, pero responder no lo es. Estos son los costes reales de diciembre de 2026, por cada mensaje que recibe.</p>
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-num">0,07 $</span><span class="stat-label">cuesta de media cada mensaje que le envías a Reepi</span></div>
+      <div class="stat"><span class="stat-num">≈ 120 $</span><span class="stat-label">al mes cuesta mantener Reepi funcionando</span></div>
+    </div>
+    <div class="coste-grid">
+      <div class="coste-item"><strong>0,042 $</strong><span>Inteligencia artificial (Claude)</span></div>
+      <div class="coste-item"><strong>0,020 $</strong><span>Envío por WhatsApp (Twilio)</span></div>
+      <div class="coste-item"><strong>0,008 $</strong><span>Automatización y números de teléfono</span></div>
+    </div>
+    <p class="stat-nota">Cifras aproximadas, calculadas con los gastos reales del mes. Si te gusta Reepi, puedes ayudarnos a mantenerlo en la sección siguiente.</p>
+  </section>
+
+  <hr class="rule" />
+
   <section id="colabora" class="reveal">
     <span class="section-label">Apoya el proyecto</span>
     <h2>Colabora con Reepi</h2>
-    <p>Reepi es una iniciativa gratuita cuyo único objetivo es ayudar a las familias a elegir bien qué películas, libros, series o videojuegos entran en casa. No hay publicidad, no hay intereses comerciales — solo el deseo de que cada familia, tenga los recursos que tenga, acceda a las mismas buenas recomendaciones.</p>
+    <p>Reepi es una iniciativa gratuita cuyo único objetivo es ayudar a las familias a elegir bien qué películas, libros, series o videojuegos entran en casa. No hay publicidad — solo el deseo de que cada familia, tenga los recursos que tenga, acceda a las mismas buenas recomendaciones.</p>
     <p>El Papa León XIV recuerda en su encíclica <em>Magnifica Humanitas</em> que, en la era de la inteligencia artificial, «entre los bienes que están destinados universalmente a todos, debemos incluir también las nuevas formas de propiedad: patentes, algoritmos, plataformas digitales, infraestructuras tecnológicas, datos», y que concentrarlos en pocas manos «alimenta la brecha entre incluidos y excluidos» (n. 67). Reepi quiere estar del lado correcto de esa brecha: por eso es, y seguirá siendo, gratuito para cualquier familia.</p>
     <blockquote class="pull-quote">«Que sea una luz para ti en lugares oscuros, cuando todas las demás se apagan»<cite>Galadriel a Frodo — El Señor de los Anillos</cite></blockquote>
     <p>Mantener esa luz encendida tiene un coste real: servidores, APIs, dominio y muchas horas de trabajo. Si Reepi te ha sido útil y quieres aportar tu granito de arena, cualquier ayuda es bienvenida — y no hace falta que sea grande.</p>
@@ -525,6 +576,12 @@
         <p>A nombre de Enrique Garcia Lopez. Concepto: Reepi.</p>
         <span class="donativo-dato" onclick="copiar(this, 'ES7801827402580201712048')" title="Pulsa para copiar">ES78 0182 7402 5802 0171 2048</span>
         <p style="font-size:0.78rem; margin-top:0.5rem; font-style:italic; opacity:0.7;">Pulsa para copiar</p>
+      </div>
+      <div class="donativo-card">
+        <a href="https://www.amazon.es/Crisp%C3%ADn-cascada-Enrique-Garc%C3%ADa-L%C3%B3pez-ebook/dp/B0HTK5SMBQ/ref=tmm_kin_swatch_0" target="_blank" rel="noopener"><img src="img/crispin-portada.jpg" alt="Portada del libro Crispín y la gran Cascada, de Enrique García López" width="150" height="240" style="display:block; margin:0 auto 0.8rem; width:150px; height:auto; border-radius:3px; box-shadow:0 4px 12px rgba(44,31,14,0.35);" /></a>
+        <h3>Nuestro cuento</h3>
+        <p>Compra «Crispín y la gran Cascada», el cuento de Enrique García López, en Amazon (edición Kindle). Con cada compra ayudas a mantener Reepi.</p>
+        <a class="donativo-dato" href="https://www.amazon.es/Crisp%C3%ADn-cascada-Enrique-Garc%C3%ADa-L%C3%B3pez-ebook/dp/B0HTK5SMBQ/ref=tmm_kin_swatch_0" target="_blank" rel="noopener" style="text-decoration:none;">Ver en Amazon</a>
       </div>
     </div>
 
@@ -565,6 +622,20 @@
     <p style="margin-top: 1.5rem; font-size: 0.9rem; font-style: italic; text-align: center;">Pulsa sobre el número o el IBAN para copiarlo al portapapeles.</p>
   </section>
 
+
+  <hr class="rule" />
+
+  <!-- COMENTARIOS -->
+  <section id="comentarios" class="reveal">
+    <span class="section-label">Vuestras palabras</span>
+    <h2>Comentarios de las familias</h2>
+    <p>Cuéntanos qué te ha parecido Reepi. Revisamos todos los comentarios antes de publicarlos.</p>
+    <div class="coment-lista" id="comentLista"><p class="coment-vacio">Todavía no hay comentarios publicados.</p></div>
+    <p style="text-align:center; margin-top: 1.5rem;">
+      <a href="#" id="comentBoton" class="btn btn-telegram" style="display:inline-flex;" target="_blank" rel="noopener">✍️ Escribir un comentario</a>
+    </p>
+    <p class="coment-aviso">Escribe solo tu nombre de pila y no incluyas datos personales ni de menores. Nos reservamos el derecho de no publicar comentarios ofensivos o que no tengan relación con Reepi.</p>
+  </section>
 
   <!-- ═══ CONTACTO ══════════════════════════════════════ -->
   <section id="contacto" class="reveal">
@@ -609,6 +680,7 @@
   <footer>
     <p>Reepi · Inspirado en Reepicheep, el ratón caballero de C.S. Lewis</p>
     <p style="margin-top:0.3em; font-size:0.75rem;">"Por pequeño que sea, un corazón noble no conoce límites."</p>
+    <p class="legal">© 2026 Enrique García López. Todos los derechos reservados sobre los contenidos propios de esta web.<br>Reepi es un asistente de inteligencia artificial: sus recomendaciones son orientativas, pueden contener errores y la decisión final corresponde siempre a cada familia. Elabora sus respuestas con palabras propias a partir de información pública, indicando siempre la fuente. Los nombres, marcas, obras y reseñas mencionados pertenecen a sus respectivos titulares y se citan con fines informativos. Si eres titular de algún contenido y tienes dudas, escríbenos a <a href="mailto:iareepibot@gmail.com" style="color:inherit;">iareepibot@gmail.com</a> y lo revisaremos.<br><a href="aviso-legal.html" style="color:inherit;">Aviso legal</a> · <a href="privacidad.html" style="color:inherit;">Política de privacidad</a></p>
   </footer>
 
 </div>
@@ -688,6 +760,45 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cerrarNavMenu();
   });
+
+  // Comentarios moderados
+  // 1) Pega aquí el enlace del Google Form (vacío = se usa el correo)
+  const COMENTARIOS_FORM_URL = '';
+  // 2) Pega aquí el enlace CSV publicado de la pestaña "Publicados" de la hoja
+  const COMENTARIOS_CSV_URL = '';
+  (function () {
+    const boton = document.getElementById('comentBoton');
+    boton.href = COMENTARIOS_FORM_URL || 'mailto:iareepibot@gmail.com?subject=Comentario%20para%20la%20web%20de%20Reepi';
+    if (!COMENTARIOS_CSV_URL) return;
+    function parseCSV(t) {
+      const filas = []; let fila = [], campo = '', q = false;
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (q) {
+          if (c === '"' && t[i + 1] === '"') { campo += '"'; i++; }
+          else if (c === '"') q = false;
+          else campo += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { fila.push(campo); campo = ''; }
+        else if (c === '\n') { fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+        else if (c !== '\r') campo += c;
+      }
+      if (campo || fila.length) { fila.push(campo); filas.push(fila); }
+      return filas;
+    }
+    fetch(COMENTARIOS_CSV_URL).then(r => r.text()).then(t => {
+      const items = parseCSV(t).filter(f => f[2] && f[2].trim());
+      if (!items.length) return;
+      const lista = document.getElementById('comentLista');
+      lista.textContent = '';
+      items.slice(0, 30).forEach(f => {
+        const d = document.createElement('div'); d.className = 'coment';
+        const p = document.createElement('p'); p.textContent = f[2].trim().slice(0, 600);
+        const c = document.createElement('cite'); c.textContent = '— ' + ((f[1] || '').trim().slice(0, 40) || 'Una familia');
+        d.appendChild(p); d.appendChild(c); lista.appendChild(d);
+      });
+    }).catch(() => {});
+  })();
 
   // Lightbox capturas
   function abrirLightbox(id) {
