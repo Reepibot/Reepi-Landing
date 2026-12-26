@@ -1,0 +1,5 @@
+CRISPÍN Y LA GRAN CASCADA · EDICIÓN 2026
+Sustituye la carpeta /crispin/ de reepi.es por esta, completa.
+Borra la carpeta antigua y sube esta entera: hay imagenes y archivos nuevos en js/ e img/, y otros que ya no se usan.
+La dirección no cambia: https://reepi.es/crispin/ (el QR del libro sigue valiendo).
+Antes de sustituirla, guarda una copia de la carpeta actual por si quieres volver atrás.
